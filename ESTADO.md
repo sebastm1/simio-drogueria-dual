@@ -4,13 +4,17 @@ Turno actual: frontend
 Desde: 2026-12-09 14:28
 
 ## Pedidos al frontend
-- NO EMPEZAR (modelo en ampliación por el backend). Antes decía: LISTO PARA CODEX. El backend ya dejó en `nifedipino` el Server `mostrador` (tserv), Path1, Path2 y nodos, verificado por CSV. Falta solo el diseño. Pedido de diseño sobre `nifedipino` (toma el turno y haz commit):
-  1. Ya existe la lógica (ver tabla de objetos en el contrato). Solo reubica/alinea los objetos y ajusta la longitud de los Paths; no cambies nombres ni `tserv`.
-  2. No tocar procesos, estados, timers ni propiedades existentes (InvInicial, umbral, prob_deteccion, probpromocion, nivels, unidadcompra, escenario). Mantener nombres `clientes`, `mostrador`, `salida`.
-  3. Poner símbolo a servidor, source, sink y modelos (todo con símbolo) y hacer la escenografía con formas (mostrador, estante, puerta, piso) para que el proceso se vea como una droguería.
-  4. Verificar corriendo Experiment1 que los resultados siguen igual (Fill rate ≈ 47,8 Actual / 95,9 Propuesta) y subir con `scripts/subir.ps1 -Rol frontend`.
-  5. Respetar el límite de Simio SPE: 45 pasos y 30 objetos por modelo.
-- Estado actual de `presentacion`: borrador técnico (una instancia de `nifedipino`, límite de 45 pasos). No es entrega.
+**FASE 1: SOLO LIBRERÍAS Y CONEXIONES en `nifedipino` (sin diseño, sin símbolos, sin escenografía todavía).**
+Tienes el turno. Pon estos objetos de la librería estándar, con estos nombres exactos, en una fila simple (la distribución bonita se hace después):
+- Source `clientes` (ya existe), Source `pedidos` (órdenes de compra).
+- Server `proveedor`, `recepcion`, `registro_aliaddo`, `almacen`, `mostrador` (`mostrador` ya existe).
+- Worker `worker_bodega` (almacén → mostrador) y Worker `worker_mostrador` (mostrador → cliente).
+- Sink `salida` (ya existe) y Sink `lote_fin`.
+Conexiones (Connectors o Paths; Paths solo donde viaje un Worker):
+- Cadena de pedidos: `pedidos` → `proveedor` → `recepcion` → `registro_aliaddo` → `almacen` y también `registro_aliaddo` → `mostrador`; `almacen` → `lote_fin`.
+- Cadena de clientes: `clientes` → `mostrador` → `salida`.
+- Para los workers: Path con TransferNodes entre `almacen` y `mostrador` (worker_bodega) y entre `mostrador` y `salida` (worker_mostrador).
+Reglas: no cambies propiedades, procesos, estados, timers ni nombres existentes; no pongas símbolos; máximo 30 objetos en el modelo (cuéntalos) y 45 pasos; el modelo debe seguir corriendo. Cuando estén conectados: guarda, corre Experiment1 solo para confirmar que abre, sube con `scripts/subir.ps1 -Rol frontend -Nota "librerias conectadas"` y libera el turno. Después el backend ajusta parámetros y lógica, y solo entonces vendrá la FASE 2 (símbolos y escenografía).
 
 ## Pedidos al backend
 - (vacío)
