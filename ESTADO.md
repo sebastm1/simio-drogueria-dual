@@ -4,7 +4,7 @@ Turno actual: frontend
 Desde: 2026-12-09 14:28
 
 ## Pedidos al frontend
-- LISTO PARA CODEX. El backend ya dejó en `nifedipino` el Server `mostrador` (tserv), Path1, Path2 y nodos, verificado por CSV. Falta solo el diseño. Pedido de diseño sobre `nifedipino` (toma el turno y haz commit):
+- NO EMPEZAR (modelo en ampliación por el backend). Antes decía: LISTO PARA CODEX. El backend ya dejó en `nifedipino` el Server `mostrador` (tserv), Path1, Path2 y nodos, verificado por CSV. Falta solo el diseño. Pedido de diseño sobre `nifedipino` (toma el turno y haz commit):
   1. Ya existe la lógica (ver tabla de objetos en el contrato). Solo reubica/alinea los objetos y ajusta la longitud de los Paths; no cambies nombres ni `tserv`.
   2. No tocar procesos, estados, timers ni propiedades existentes (InvInicial, umbral, prob_deteccion, probpromocion, nivels, unidadcompra, escenario). Mantener nombres `clientes`, `mostrador`, `salida`.
   3. Poner símbolo a servidor, source, sink y modelos (todo con símbolo) y hacer la escenografía con formas (mostrador, estante, puerta, piso) para que el proceso se vea como una droguería.
