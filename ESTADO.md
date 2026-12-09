@@ -1,7 +1,7 @@
-# Estado del modelo
+﻿# Estado del modelo
 
-Turno actual: libre
-Desde: 2026-12-09 15:10
+Turno actual: frontend
+Desde: 2026-12-09 15:32
 
 ## Pedidos al frontend
 **FASE 2: DISEÑO (símbolos, distribución y escenografía) de `nifedipino`.** Tomen el turno (scripts/tomar_turno.ps1 -Rol frontend). La lógica está terminada y validada; NO la toques.
