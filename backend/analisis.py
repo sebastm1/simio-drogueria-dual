@@ -24,8 +24,12 @@ def leer_simio(ruta):
 
 def serie(d, filtro):
     m = pd.Series(True, index=d.index)
+    pos = filtro.get('Posicion')  # Export Details no trae el nombre de la respuesta: se identifica por orden alfabetico
     for col, val in filtro.items():
-        m &= d[col].astype(str) == str(val)
+        if col != 'Posicion':
+            m &= d[col].astype(str) == str(val)
+    if pos is not None:
+        m &= d.groupby(['Scenario', 'Replication', 'Object Name', 'Data Item']).cumcount() == int(pos)
     s = d[m].groupby(['Scenario', 'Replication'])['Value'].sum()
     if s.empty:
         raise KeyError(f'Ningún dato coincide con el filtro {filtro}')

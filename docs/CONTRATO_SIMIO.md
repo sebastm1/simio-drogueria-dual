@@ -63,8 +63,13 @@ Escenarios: **Actual** (`escenario = 0`) y **Propuesta** (`escenario = 1`). Esto
 Al abrir el modelo, el backend completa esta tabla con los nombres exactos que existan. El frontend no cambia nombres.
 | Objeto | Clase | Representa |
 |---|---|---|
-| (completar) | Source | Llegada de clientes de la familia |
-| (completar) | Server / Sink | Venta / salida |
+| `clientes` | Source | Llegada de clientes (Exponencial 97,89 h en nifedipino) |
+| `TransferNode1`, `Input@mostrador`, `Output@mostrador`, `Input@salida` | Transfer/Basic Node | Nodos de enlace (nombres de Simio) |
+| `Path1` (clientes → mostrador), `Path2` (mostrador → salida) | Path | Recorridos |
+| `mostrador` | Server | Venta. Processing Time = propiedad `tserv` (horas; PROVISIONAL 0 hasta tener estudio de tiempos) |
+| `salida` | Sink | Salida del cliente; aquí se descuenta el inventario (`salida_Entered`) |
+
+Verificación del backend (Export Details, `data/resultados_simio/nifedipino_config.csv`): con `tserv`=0 los resultados no cambian (Fill rate 47,82 Actual / 95,95 Propuesta). El CSV no trae el nombre de cada respuesta; `config.json` las identifica por `Posicion` (orden alfabético: FillRate 0, InventarioProm 1, P1 2, PctDiasAgotado 3, Pedidos 4, VentasPerdidas 5).
 
 ## Cambios
 Todo cambio a este archivo va en el mismo commit que el cambio en el modelo, con el rol al inicio del mensaje.
