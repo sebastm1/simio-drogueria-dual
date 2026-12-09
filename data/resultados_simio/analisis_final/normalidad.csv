@@ -1,0 +1,13 @@
+Indicador,Escenario,n,W,p
+Pct_dias_agotado,Actual,30,0.9438,0.1151
+Pct_dias_agotado,Propuesta,30,0.9584,0.2812
+Nivel_servicio_P1,Actual,30,0.9775,0.7562
+Nivel_servicio_P1,Propuesta,30,0.9432,0.1107
+Inventario_promedio,Actual,30,0.9688,0.5078
+Inventario_promedio,Propuesta,30,0.9666,0.4497
+Pedidos,Actual,30,0.9216,0.0296
+Pedidos,Propuesta,30,0.9638,0.3858
+Fill_rate,Actual,30,0.9422,0.1042
+Fill_rate,Propuesta,30,0.9378,0.0793
+Ventas_perdidas,Actual,30,0.9669,0.4594
+Ventas_perdidas,Propuesta,30,0.8829,0.0033

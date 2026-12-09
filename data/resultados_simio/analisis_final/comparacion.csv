@@ -1,0 +1,7 @@
+Indicador,Actual,Propuesta,Cambio_pct,t_Welch,p,Diferencia_significativa
+Pct_dias_agotado,42.83,2.7293,-93.63,17.298,0.0,Sí
+Nivel_servicio_P1,46.0317,90.7937,97.24,-17.26,0.0,Sí
+Inventario_promedio,42.1235,49.3074,17.05,-2.399,0.0226,Sí
+Pedidos,5.5,28.7667,423.03,-32.759,0.0,Sí
+Fill_rate,55.6907,94.8723,70.36,-16.695,0.0,Sí
+Ventas_perdidas,346.8333,39.6667,-88.56,15.237,0.0,Sí
