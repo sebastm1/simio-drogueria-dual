@@ -1,11 +1,30 @@
 # Contrato de nombres y dueños de archivos (fuente única)
 
-## Dueños de archivos del .simproj
-Pendiente: Claude la completa al convertir el modelo. Hasta entonces nadie edita el modelo.
+## Dueños de archivos del .simproj (`simio/drogueria/`)
+Hallazgo al convertir (Simio 15.240, Personal Edition): el `.simproj` guarda **un archivo por modelo**, y cada archivo
+contiene juntas la lógica y la Facility de ese modelo. Los archivos están codificados (no son XML legible), así que
+Git los trata como binarios: se combinan por archivo, nunca por línea. La división es por **modelo**:
 
-| Archivo o carpeta | Dueño |
-|---|---|
-| (pendiente) | |
+| Archivo o carpeta | Dueño | Contenido |
+|---|---|---|
+| `drogueria.Files/Models/nifedipino/` | backend | modelo Nifedipino (lógica + Facility) |
+| `drogueria.Files/Models/acetaminofen/` | backend | modelo Acetaminofén |
+| `drogueria.Files/Models/hioscina/` | backend | modelo Hioscina |
+| `drogueria.Files/Models/ModelEntity/`, `Source/`, `Sink/`, `BasicNode/`, `Connector/`, `TransferNode/` | backend | definiciones de entidad y objetos usados |
+| `drogueria.Files/ViewInfos/<modelo de backend>_*` | backend | vista y experimentos de esos modelos |
+| `drogueria.Files/Models/presentacion/` | **frontend** | modelo nuevo de presentación: instancias de los 3 modelos de familia + animación |
+| `drogueria.Files/ViewInfos/presentacion_*` | **frontend** | vistas guardadas y cámara de la presentación |
+| `drogueria.Files/Data/` (Geometry, Textures, Thumbnails) | frontend | símbolos 3D y texturas |
+| `drogueria.simproj` | compartido | índice del proyecto; se reescribe en cada guardado (ver abajo) |
+| `drogueria.Files/Results/` | nadie (no se sube) | resultados de corridas; se regeneran |
+
+**Por qué un modelo `presentacion`:** la Personal Edition no permite *Load Library*, pero sí usar dentro del mismo
+proyecto un modelo como objeto de otro. El frontend construye su Facility en `presentacion` colocando instancias de
+`nifedipino`, `acetaminofen` y `hioscina`, sin tocar los archivos del backend. Límite de la licencia: 5 modelos
+(hoy 4 con ModelEntity + presentacion = 5) y 30 objetos por modelo.
+
+**`drogueria.simproj`:** cada guardado lo reescribe. Si en un `git pull` hay conflicto solo en este archivo, se
+conserva la versión propia (lo hace `scripts/subir.ps1`). Si alguien **agrega o borra un modelo**, eso sí va con turno.
 
 Proyecto Simio: `simio/drogueria/` (.simproj). Modelos: **nifedipino**, **acetaminofen**, **hioscina** (uno por familia clase A).
 Unidad de tiempo: **horas de atención** (16 h/día, 7:00–23:00). R = 112 h (7 días), L = 32 h (2 días). Duración de corrida: 4.768 h (298 días).

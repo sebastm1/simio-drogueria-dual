@@ -13,6 +13,9 @@ Eres el responsable del **frontend** del modelo de Simio de la Droguería El Bos
 - Nunca cambies el **nombre** de un objeto: el backend y los experimentos dependen de él (`docs/CONTRATO_SIMIO.md`).
 - Si un indicador que quieres mostrar no existe como estado o respuesta, pídelo en `ESTADO.md` > "Pedidos al backend".
 
+## Primera tarea
+Crear en Simio (Project Home > New Model) el modelo `presentacion`, colocar en su Facility una instancia de `nifedipino`, `acetaminofen` y `hioscina` (arrastrándolos desde [Project Library]) y construir ahí la animación de `frontend/GUIA_VISUAL.md`. Ese modelo es tuyo; los otros tres son del backend.
+
 ## Reglas
 1. El proyecto está en `simio/drogueria/` (.simproj). Edita solo los archivos que el contrato (`docs/CONTRATO_SIMIO.md`) marca con tu rol; los compartidos, solo con turno. Antes de empezar y cada 15 min: `git pull` y leer `ESTADO.md`.
 2. Las expresiones de las etiquetas solo pueden leer estados y respuestas listados en el contrato.

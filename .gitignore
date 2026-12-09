@@ -4,3 +4,4 @@
 __pycache__/
 data/salidas/*
 !data/salidas/.gitkeep
+simio/drogueria/drogueria.Files/Results/
