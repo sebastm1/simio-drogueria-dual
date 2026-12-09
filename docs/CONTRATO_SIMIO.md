@@ -19,9 +19,17 @@ Git los trata como binarios: se combinan por archivo, nunca por línea. La divis
 | `drogueria.Files/Results/` | nadie (no se sube) | resultados de corridas; se regeneran |
 
 **Por qué un modelo `presentacion`:** la Personal Edition no permite *Load Library*, pero sí usar dentro del mismo
-proyecto un modelo como objeto de otro. El frontend construye su Facility en `presentacion` colocando instancias de
-`nifedipino`, `acetaminofen` y `hioscina`, sin tocar los archivos del backend. Límite de la licencia: 5 modelos
-(hoy 4 con ModelEntity + presentacion = 5) y 30 objetos por modelo.
+proyecto un modelo como objeto de otro. `presentacion` coloca instancias de los modelos de familia sin tocar sus
+archivos. Límite de la licencia: 5 modelos (ModelEntity + 3 familias + presentacion = 5), 30 objetos y **45 pasos
+por modelo**.
+
+**Alcance de `presentacion` (2026-12-09, decisión del equipo):** las tres familias juntas suman 73 pasos
+(Acetaminofén ≈ 22, Hioscina + Nifedipino = 51), así que Simio no deja guardar. `presentacion` contiene **una sola
+instancia de `nifedipino`** (el caso más contrastante: 52 % → 1 % de días agotado). Las otras dos familias se
+reportan con tablas de resultados, sin animación. Dos instancias ya superan 45 pasos.
+Dueño temporal de `presentacion`: backend (el PC frontend es de solo lectura por la misma licencia).
+Contenido: Status Label `inventario`, Status Label `escenario` y Status Plot de `inventario`, leídos de los
+estados/propiedades públicos de `nifedipino`. Corrida interactiva fijada en 4768 h (Run Length).
 
 **`drogueria.simproj`:** cada guardado lo reescribe. Si en un `git pull` hay conflicto solo en este archivo, se
 conserva la versión propia (lo hace `scripts/subir.ps1`). Si alguien **agrega o borra un modelo**, eso sí va con turno.
