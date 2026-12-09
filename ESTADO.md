@@ -1,7 +1,7 @@
 # Estado del modelo
 
-Turno actual: libre
-Desde: -
+Turno actual: backend
+Desde: 2026-12-09 15:10
 
 ## Pedidos al frontend
 **FASE 1: SOLO LIBRERÍAS Y CONEXIONES en `nifedipino` (sin diseño, sin símbolos, sin escenografía todavía).**
