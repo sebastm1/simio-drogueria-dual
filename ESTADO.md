@@ -1,20 +1,16 @@
 # Estado del modelo
 
-Turno actual: backend
+Turno actual: libre
 Desde: 2026-12-09 15:10
 
 ## Pedidos al frontend
-**FASE 1: SOLO LIBRERÍAS Y CONEXIONES en `nifedipino` (sin diseño, sin símbolos, sin escenografía todavía).**
-Tienes el turno. Pon estos objetos de la librería estándar, con estos nombres exactos, en una fila simple (la distribución bonita se hace después):
-- Source `clientes` (ya existe), Source `pedidos` (órdenes de compra).
-- Server `proveedor`, `recepcion`, `registro_aliaddo`, `almacen`, `mostrador` (`mostrador` ya existe).
-- Worker `worker_bodega` (almacén → mostrador) y Worker `worker_mostrador` (mostrador → cliente).
-- Sink `salida` (ya existe) y Sink `lote_fin`.
-Conexiones (Connectors o Paths; Paths solo donde viaje un Worker):
-- Cadena de pedidos: `pedidos` → `proveedor` → `recepcion` → `registro_aliaddo` → `almacen` y también `registro_aliaddo` → `mostrador`; `almacen` → `lote_fin`.
-- Cadena de clientes: `clientes` → `mostrador` → `salida`.
-- Para los workers: Path con TransferNodes entre `almacen` y `mostrador` (worker_bodega) y entre `mostrador` y `salida` (worker_mostrador).
-Reglas: no cambies propiedades, procesos, estados, timers ni nombres existentes; no pongas símbolos; máximo 30 objetos en el modelo (cuéntalos) y 45 pasos; el modelo debe seguir corriendo. Cuando estén conectados: guarda, corre Experiment1 solo para confirmar que abre, sube con `scripts/subir.ps1 -Rol frontend -Nota "librerias conectadas"` y libera el turno. Después el backend ajusta parámetros y lógica, y solo entonces vendrá la FASE 2 (símbolos y escenografía).
+**FASE 2: DISEÑO (símbolos, distribución y escenografía) de `nifedipino`.** Tomen el turno (scripts/tomar_turno.ps1 -Rol frontend). La lógica está terminada y validada; NO la toques.
+1. Pon símbolos a TODO: Sources (`clientes`, `source_pedidos`), Servers (`proveedor`, `recepcion`, `registro_aliaddo`, `almacen`, `mostrador`), Workers (`worker_bodega`, `worker_mostrador`), Sinks (`salida`, `lote_fin`) y los modelos (símbolos de persona, caja registradora/computador, estantes, camión de proveedor, etc.).
+2. Distribuye en la cuadrícula, sin cruces: izquierda a derecha el flujo de pedidos (proveedor → recepción → registro_aliaddo → almacén y mostrador) y aparte el flujo de clientes (entrada → mostrador → salida). Alinea nodos y paths.
+3. Haz la escenografía con formas (Drawing): piso, paredes, puerta, mostrador, estantes, zona de bodega, rótulos. Que se vea como una droguería.
+4. Mantén o agrega Status Labels de `inventario` y `escenario` y un Status Plot de `inventario`.
+5. NO cambies nombres de objetos, propiedades, procesos, estados ni valores. `source_pedidos` queda con Maximum Arrivals = 0 a propósito (los pedidos los crea el proceso `revision`). Máximo 30 objetos y 45 pasos.
+6. Al terminar: corre Experiment1 (Actual: P1 ≈ 46 %, Propuesta P1 ≈ 91 %), sube con `scripts/subir.ps1 -Rol frontend -Nota "diseno fase 2"` y libera el turno.
 
 ## Pedidos al backend
 - (vacío)

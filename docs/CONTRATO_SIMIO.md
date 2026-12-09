@@ -71,5 +71,8 @@ Al abrir el modelo, el backend completa esta tabla con los nombres exactos que e
 
 Verificación del backend (Export Details, `data/resultados_simio/nifedipino_config.csv`): con `tserv`=0 los resultados no cambian (Fill rate 47,82 Actual / 95,95 Propuesta). El CSV no trae el nombre de cada respuesta; `config.json` las identifica por `Posicion` (orden alfabético: FillRate 0, InventarioProm 1, P1 2, PctDiasAgotado 3, Pedidos 4, VentasPerdidas 5).
 
+## Flujo físico de pedidos (nifedipino)
+El proceso `revision` decide el pedido (Actual: inventario <= umbral y azar < prob_deteccion; Propuesta: política R,S), suma `entransito` y crea una entidad que viaja `proveedor` (32 h) → `recepcion` → `registro_aliaddo` → `almacen`/`mostrador`. En `registro_aliaddo` (After Processing) el inventario sube: inventario = inventario + entransito, entransito = 0. `source_pedidos` queda inactivo (Maximum Arrivals = 0). `prob_deteccion` del Actual = 0,29 (se fija en la fila del escenario del experimento). Tiempos de recepcion, registro_aliaddo y almacen = 0 provisional.
+
 ## Cambios
 Todo cambio a este archivo va en el mismo commit que el cambio en el modelo, con el rol al inicio del mensaje.
