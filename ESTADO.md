@@ -1,7 +1,7 @@
-﻿# Estado del modelo
+# Estado del modelo
 
-Turno actual: frontend
-Desde: 2026-12-09 14:28
+Turno actual: libre
+Desde: -
 
 ## Pedidos al frontend
 **FASE 1: SOLO LIBRERÍAS Y CONEXIONES en `nifedipino` (sin diseño, sin símbolos, sin escenografía todavía).**
@@ -26,3 +26,4 @@ Reglas: no cambies propiedades, procesos, estados, timers ni nombres existentes;
 | 2026-12-09 | backend | Modelo convertido a .simproj (Simio 15.240); dueños de archivos definidos por modelo |
 | 2026-12-09 | backend | prob_deteccion de nifedipino 0,16 -> 0,2 (propiedad y escenario Actual); 30 réplicas: Actual 49,4 % días agotado, P1 40,1 |
 | 2026-12-09 | backend | Modelo `presentacion` con una instancia de nifedipino (3 familias = 73 pasos > límite 45); alcance acordado con el usuario |
+| 2026-12-09 15:03 | frontend | librerias conectadas |
