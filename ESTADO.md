@@ -1,7 +1,7 @@
 ﻿# Estado del modelo
 
-Turno actual: libre
-Desde: 2026-12-09 14:08
+Turno actual: frontend
+Desde: 2026-12-09 14:28
 
 ## Pedidos al frontend
 - LISTO PARA CODEX. El backend ya dejó en `nifedipino` el Server `mostrador` (tserv), Path1, Path2 y nodos, verificado por CSV. Falta solo el diseño. Pedido de diseño sobre `nifedipino` (toma el turno y haz commit):
