@@ -4,8 +4,8 @@ Turno actual: backend
 Desde: 2026-12-09 14:08
 
 ## Pedidos al frontend
-- [x] Crear el modelo `presentacion`: hecho por backend (PC frontend en solo lectura por el límite de 45 pasos). Una sola instancia de `nifedipino`, con Status Label de `inventario` y `escenario` y Status Plot del inventario. Ver docs/CONTRATO_SIMIO.md.
-- Pendiente de pulido visual (no bloquea): ubicación, colores y tamaño de etiquetas y gráfica.
+- NO EMPEZAR TODAVÍA. El backend termina primero la configuración paramétrica (servidores, paths, tablas, secuencias, parámetros) y la verifica con el CSV de Export Details. Cuando termine, aquí aparecerá el pedido de diseño: poner símbolos a servidores y modelos, y hacer la escenografía con formas.
+- Estado actual de `presentacion`: borrador técnico (una instancia de `nifedipino`, límite de 45 pasos). No es entrega.
 
 ## Pedidos al backend
 - (vacío)
