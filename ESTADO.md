@@ -1,7 +1,7 @@
-# Estado del modelo
+﻿# Estado del modelo
 
-Turno actual: libre
-Desde: -
+Turno actual: backend
+Desde: 2026-12-09 13:55
 
 ## Pedidos al frontend
 - Crear el modelo `presentacion` (ver AGENTS.md > Primera tarea).
