@@ -4,10 +4,10 @@
   "escenario_actual": "Actual",
   "escenario_propuesta": "Propuesta",
   "indicadores": [
-    {"nombre": "Pct_dias_agotado", "filtro": {"Object Name": "nifedipino", "Data Item": "OutputValue", "Posicion": 3, "Statistic Type": "FinalValue"}, "real": null},
-    {"nombre": "Nivel_servicio_P1", "filtro": {"Object Name": "nifedipino", "Data Item": "OutputValue", "Posicion": 2, "Statistic Type": "FinalValue"}, "real": null},
-    {"nombre": "Inventario_promedio", "filtro": {"Object Name": "nifedipino", "Data Item": "OutputValue", "Posicion": 1, "Statistic Type": "FinalValue"}, "real": null},
-    {"nombre": "Pedidos", "filtro": {"Object Name": "nifedipino", "Data Item": "OutputValue", "Posicion": 4, "Statistic Type": "FinalValue"}, "real": null},
+    {"nombre": "Pct_dias_agotado", "filtro": {"Object Name": "nifedipino", "Data Item": "OutputValue", "Posicion": 3, "Statistic Type": "FinalValue"}, "real": 45.6},
+    {"nombre": "Nivel_servicio_P1", "filtro": {"Object Name": "nifedipino", "Data Item": "OutputValue", "Posicion": 2, "Statistic Type": "FinalValue"}, "real": 48.8},
+    {"nombre": "Inventario_promedio", "filtro": {"Object Name": "nifedipino", "Data Item": "OutputValue", "Posicion": 1, "Statistic Type": "FinalValue"}, "real": 42},
+    {"nombre": "Pedidos", "filtro": {"Object Name": "nifedipino", "Data Item": "OutputValue", "Posicion": 4, "Statistic Type": "FinalValue"}, "real": 6},
     {"nombre": "Fill_rate", "filtro": {"Object Name": "nifedipino", "Data Item": "OutputValue", "Posicion": 0, "Statistic Type": "FinalValue"}, "real": null},
     {"nombre": "Ventas_perdidas", "filtro": {"Object Name": "nifedipino", "Data Item": "OutputValue", "Posicion": 5, "Statistic Type": "FinalValue"}, "real": null}
   ]
