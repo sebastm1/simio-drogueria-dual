@@ -1,7 +1,7 @@
 ﻿# Estado del modelo
 
-Turno actual: libre
-Desde: -
+Turno actual: backend
+Desde: 2026-12-09 14:08
 
 ## Pedidos al frontend
 - [x] Crear el modelo `presentacion`: hecho por backend (PC frontend en solo lectura por el límite de 45 pasos). Una sola instancia de `nifedipino`, con Status Label de `inventario` y `escenario` y Status Plot del inventario. Ver docs/CONTRATO_SIMIO.md.
