@@ -1,0 +1,14 @@
+{
+  "_nota": "Cada indicador filtra el Export Details de Simio por sus columnas. 'real' = valor del sistema real (Aliaddo) para validar; null = pendiente. Los nombres de objetos deben coincidir con docs/CONTRATO_SIMIO.md.",
+  "alfa": 0.05,
+  "escenario_actual": "Actual",
+  "escenario_propuesta": "Propuesta",
+  "indicadores": [
+    {"nombre": "Pct_dias_agotado", "filtro": {"Object Name": "Model", "Data Item": "PctDiasAgotado", "Statistic Type": "Total"}, "real": null},
+    {"nombre": "Nivel_servicio_P1", "filtro": {"Object Name": "Model", "Data Item": "P1", "Statistic Type": "Total"}, "real": null},
+    {"nombre": "Inventario_promedio", "filtro": {"Object Name": "Model", "Data Item": "InventarioProm", "Statistic Type": "Total"}, "real": null},
+    {"nombre": "Pedidos", "filtro": {"Object Name": "Model", "Data Item": "Pedidos", "Statistic Type": "Total"}, "real": null},
+    {"nombre": "Fill_rate", "filtro": {"Object Name": "Model", "Data Item": "FillRate", "Statistic Type": "Total"}, "real": null},
+    {"nombre": "Ventas_perdidas", "filtro": {"Object Name": "Model", "Data Item": "VentasPerdidas", "Statistic Type": "Total"}, "real": null}
+  ]
+}

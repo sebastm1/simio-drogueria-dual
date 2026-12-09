@@ -1,0 +1,6 @@
+*.backup
+*.spfx.lock
+~$*
+__pycache__/
+data/salidas/*
+!data/salidas/.gitkeep
