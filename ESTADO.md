@@ -1,7 +1,7 @@
-﻿# Estado del modelo
+# Estado del modelo
 
-Turno actual: frontend
-Desde: 2026-12-09 15:32
+Turno actual: libre
+Desde: -
 
 ## Pedidos al frontend
 **FASE 2: DISEÑO (símbolos, distribución y escenografía) de `nifedipino`.** Tomen el turno (scripts/tomar_turno.ps1 -Rol frontend). La lógica está terminada y validada; NO la toques.
@@ -23,3 +23,4 @@ Desde: 2026-12-09 15:32
 | 2026-12-09 | backend | prob_deteccion de nifedipino 0,16 -> 0,2 (propiedad y escenario Actual); 30 réplicas: Actual 49,4 % días agotado, P1 40,1 |
 | 2026-12-09 | backend | Modelo `presentacion` con una instancia de nifedipino (3 familias = 73 pasos > límite 45); alcance acordado con el usuario |
 | 2026-12-09 15:03 | frontend | librerias conectadas |
+| 2026-12-09 17:05 | frontend | diseno fase 2 |
