@@ -7,7 +7,7 @@ import sys
 
 import docx
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.shared import Pt, RGBColor
+from docx.shared import Cm, Pt, RGBColor
 
 plantilla, salida = sys.argv[1], sys.argv[2]
 md = open("docs/ARTICULO_BORRADOR.md", encoding="utf-8").read()
@@ -81,9 +81,16 @@ while i < len(lineas):
     if l.startswith("**Autores:**"):
         aut, doc_ = l.replace("**Autores:**", "").split("**Docente acompañante:**")
         for a in re.split(r",\s(?=Jhon|Frank)", aut.strip().rstrip(".")):
-            parrafo("Estudiante: " + a.strip(), WD_ALIGN_PARAGRAPH.CENTER, 10, after=0)
-        parrafo("Docente acompañante: " + doc_.strip().split(".")[0], WD_ALIGN_PARAGRAPH.CENTER, 10, after=0)
+            parrafo("Estudiante: " + a.strip() + ", correo institucional: [PENDIENTE]", WD_ALIGN_PARAGRAPH.CENTER, 10, after=0)
+        parrafo("Docente acompañante: " + doc_.strip().split(".")[0] + ", correo institucional: [PENDIENTE]", WD_ALIGN_PARAGRAPH.CENTER, 10, after=0)
         parrafo("Ingeniería Industrial, Seccional Palmira", WD_ALIGN_PARAGRAPH.CENTER, 10, after=10)
+        continue
+    m = re.match(r"^!\[(.*)\]\((.*)\)$", l)
+    if m:
+        p = d.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.add_run().add_picture(m.group(2), width=Cm(10))
+        parrafo(m.group(1), WD_ALIGN_PARAGRAPH.CENTER, 8, after=8).runs[0].italic = True
         continue
     if l.startswith("## "):
         parrafo(l[3:], WD_ALIGN_PARAGRAPH.LEFT, 10, True, after=4)
