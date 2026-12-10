@@ -24,3 +24,4 @@ Desde: -
 | 2026-12-09 | backend | Modelo `presentacion` con una instancia de nifedipino (3 familias = 73 pasos > límite 45); alcance acordado con el usuario |
 | 2026-12-09 15:03 | frontend | librerias conectadas |
 | 2026-12-09 17:05 | frontend | diseno fase 2 |
+| 2026-12-09 23:29 | frontend | publicar figura 3D revisada de la Facility de Nifedipino |
