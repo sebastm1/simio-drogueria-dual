@@ -1,0 +1,5 @@
+Indicador,Real,Media_Simio,Desv,IC_inf,IC_sup,Error_pct,t,p,Decision
+Pct_dias_agotado,45.6,42.83,12.6131,38.1202,47.5398,6.07,-1.203,0.2388,No se rechaza H0
+Nivel_servicio_P1,48.8,46.0317,13.3716,41.0387,51.0248,5.67,-1.134,0.2661,No se rechaza H0
+Inventario_promedio,42.0,42.0984,16.1201,36.079,48.1177,0.23,0.033,0.9736,No se rechaza H0
+Pedidos,6.0,5.5,1.5481,4.9219,6.0781,8.33,-1.769,0.0874,No se rechaza H0

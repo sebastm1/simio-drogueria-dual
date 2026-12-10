@@ -2,7 +2,7 @@
 
 > Estado: **borrador v1 (backend)**. Formato: estructura oficial de la plantilla (título, autores y docente, programa, resumen ≤250 palabras, ≤5 palabras clave, introducción ≤400, planteamiento y justificación, objetivos, referente teórico, metodología, resultados, conclusiones, bibliografía APA ≥5). No pude leer la plantilla `.docx` oficial en este PC (la ruta indicada no existe en el disco); Codex maqueta.
 > Configuración congelada de los resultados: commit `fb25e3e` (modelo) + `data/resultados_simio/nifedipino_flujo_fisico.csv`, Experiment1, 30 réplicas por escenario, 4.768 h, `prob_deteccion` Actual = 0,29 (fila Actual del Experiment1). Análisis: `data/resultados_simio/analisis_final/`.
-> **Provisional vs definitivo**: DEFINITIVO = validación Simio vs Aliaddo de Nifedipino (4 indicadores) y comparación Actual vs Propuesta. PROVISIONAL = tiempos de recepción, registro y almacén (0 h, sin estudio de tiempos), Workers sin lógica de traslado, Hioscina y Acetaminofén (no reconfiguradas; ver tablas del artículo de dinámica de sistemas), Fill rate y ventas perdidas (sin valor real en Aliaddo).
+> **Provisional vs definitivo**: DEFINITIVO = validación Simio vs Aliaddo de Nifedipino (4 indicadores), comparación Actual vs Propuesta y sensibilidad de demanda (+25 %/+50 %) con `nifedipino_final_6esc.csv`. PROVISIONAL = tiempos de recepción y mostrador (0 h, sin estudio de tiempos) y el supuesto de 20 s de traslado, Workers sin lógica de traslado, Hioscina y Acetaminofén (no reconfiguradas; ver tablas del artículo de dinámica de sistemas), Fill rate y ventas perdidas (sin valor real en Aliaddo).
 > Marcadores `[FIGURA n]` = lugares para capturas de Simio (Codex).
 
 ---
@@ -12,7 +12,7 @@
 **Autores:** Jhon Jairo Pantoja Álvarez (2355359), Jhon Sebastián Valencia Urbano (2456780), Frank Gonzalo Vallejo Narváez (2456810). **Docente acompañante:** Álvaro José Torres Penagos. Ingeniería Industrial, Seccional Palmira, Universidad del Valle.
 
 ## Resumen
-La Droguería El Bosque, sucursal Prado, decide cuándo y cuánto pedir por experiencia y no con niveles definidos a partir de la demanda. Con los registros de Aliaddo (7 de enero al 31 de octubre de 2026) se identificó que las familias clase A presentan agotados frecuentes junto con inventario excesivo. Este trabajo construye en Simio un modelo de eventos discretos del proceso completo de una familia representativa, Nifedipino 30 mg 24 h: llegada de clientes con tamaño de compra empírico, revisión semanal del inventario, pedido al proveedor, recepción, registro en Aliaddo y reparto entre almacén y mostrador. Se comparan dos escenarios: el actual, que repone cuando el inventario está bajo y el faltante se detecta con una probabilidad calibrada de 0,29, y la propuesta, una política de revisión periódica (R,S) con R = 112 h (7 días) y tiempo de entrega de 32 h. En 30 réplicas de 4.768 h por escenario, el modelo actual no difiere significativamente de Aliaddo en los cuatro indicadores disponibles (p > 0,05: días agotado 42,8 % frente a 45,6 %; P1 46,0 % frente a 48,8 %; inventario promedio 42,1 frente a 42 tabletas; pedidos 5,5 frente a 6). La propuesta reduce los días agotados a 2,7 %, eleva el nivel de servicio por ciclo P1 a 90,8 % y el fill rate de 55,7 % a 94,9 %, con diferencias significativas en todos los indicadores. Sin embargo, no alcanza la meta de P1 = 95 %.
+La Droguería El Bosque, sucursal Prado, decide cuándo y cuánto pedir por experiencia y no con niveles definidos a partir de la demanda. Con los registros de Aliaddo (7 de enero al 31 de octubre de 2026) se identificó que las familias clase A presentan agotados frecuentes junto con inventario excesivo. Este trabajo construye en Simio un modelo de eventos discretos del proceso completo de una familia representativa, Nifedipino 30 mg 24 h: llegada de clientes con tamaño de compra empírico, revisión semanal del inventario, pedido al proveedor, recepción, registro en Aliaddo y reparto entre almacén y mostrador. Se comparan dos escenarios: el actual, que repone cuando el inventario está bajo y el faltante se detecta con una probabilidad calibrada de 0,29, y la propuesta, una política de revisión periódica (R,S) con R = 112 h (7 días) y tiempo de entrega de 32 h. En 30 réplicas de 4.768 h por escenario, el modelo actual no difiere significativamente de Aliaddo en los cuatro indicadores disponibles (p > 0,05: días agotado 42,8 % frente a 45,6 %; P1 46,0 % frente a 48,8 %; inventario promedio 42,1 frente a 42 tabletas; pedidos 5,5 frente a 6). La propuesta reduce los días agotados a 2,7 %, eleva el nivel de servicio por ciclo P1 de 46,0 % a 91,0 % y el fill rate de 55,7 % a 94,9 %, con diferencias significativas en todos los indicadores. Con demanda 25 % y 50 % mayor, la propuesta mantiene P1 de 87,7 % y 81,5 % frente a 41,2 % y 34,8 % del sistema actual. Sin embargo, no alcanza la meta de P1 = 95 %.
 
 **Palabras clave:** simulación de eventos discretos, Simio, gestión de inventarios, política (R,S), droguería.
 
@@ -65,7 +65,9 @@ En una etapa previa se modeló el problema con dinámica de sistemas en Stella. 
 | Prob. de detectar faltante (Actual) | 0,29 | **Calibrada** (ver 5.4); el estudio previo estimó 0,16 con otras unidades |
 | Umbral de reposición (Actual) | 0 | Kardex |
 | Nivel S (Propuesta) / unidad de compra | 60 tabletas / 15 | Estudio previo, pronóstico SES α = 0,258 |
-| Tiempos de recepción, registro y almacén | 0 h (**provisional**) | Pendiente de estudio de tiempos |
+| Registro del lote en Aliaddo | 15 min por lote (constante) | Encuesta al personal |
+| Traslado/almacenamiento (`almacen`) | 20 s (**supuesto**: tiempo de ida del cursograma) | Cursograma analítico; confirmar |
+| Recepción/verificación y atención en mostrador | 0 h (**provisional**) | Pendiente de estudio de tiempos |
 
 *Bondad de ajuste.* La distribución de las llegadas y del tamaño de compra se contrastó en el estudio previo (chi-cuadrado, Kolmogorov-Smirnov e índice de dispersión; Poisson compuesto). **Pendiente:** repetir el ajuste de la distribución de tiempos entre llegadas sobre el kardex diario con Input Analysis de Simio, y la distribución del tiempo de atención (requiere estudio de tiempos).
 
@@ -86,7 +88,7 @@ En una etapa previa se modeló el problema con dinámica de sistemas en Stella. 
 |---|---|---|---|---|---|---|---|
 | % días agotado | 45,6 | 42,83 | 38,12–47,54 | 6,07 | −1,203 | 0,239 | No se rechaza H0 |
 | P1 (%) | 48,8 | 46,03 | 41,04–51,02 | 5,67 | −1,134 | 0,266 | No se rechaza H0 |
-| Inventario promedio (tab) | 42 | 42,12 | 36,10–48,14 | 0,29 | 0,042 | 0,967 | No se rechaza H0 |
+| Inventario promedio (tab) | 42 | 42,10 | 36,08–48,12 | 0,23 | 0,033 | 0,974 | No se rechaza H0 |
 | Pedidos | 6 | 5,50 | 4,92–6,08 | 8,33 | −1,769 | 0,087 | No se rechaza H0 |
 
 Los cuatro indicadores reales caen dentro del intervalo de confianza del modelo, por lo que no hay evidencia de diferencia entre el sistema simulado y el real. El modelo es válido para comparar políticas. Fill rate y ventas perdidas no se validan porque Aliaddo no los registra. [FIGURA 3: gráfico de inventario Actual]
@@ -95,24 +97,43 @@ Los cuatro indicadores reales caen dentro del intervalo de confianza del modelo,
 
 | Indicador | Actual | Propuesta | Cambio % | t Welch | p |
 |---|---|---|---|---|---|
-| % días agotado | 42,83 | 2,73 | −93,6 | 17,30 | <0,001 |
-| P1 (%) | 46,03 | 90,79 | +97,2 | −17,26 | <0,001 |
-| Inventario promedio (tab) | 42,12 | 49,31 | +17,1 | −2,40 | 0,023 |
-| Pedidos por corrida | 5,50 | 28,77 | +423 | −32,76 | <0,001 |
-| Fill rate (%) | 55,69 | 94,87 | +70,4 | −16,70 | <0,001 |
-| Ventas perdidas (tab) | 346,8 | 39,7 | −88,6 | 15,24 | <0,001 |
+| % días agotado | 42,83 | 2,66 | −93,8 | 17,34 | <0,001 |
+| P1 (%) | 46,03 | 90,95 | +97,6 | −17,38 | <0,001 |
+| Inventario promedio (tab) | 42,10 | 49,42 | +17,4 | −2,44 | 0,020 |
+| Pedidos por corrida | 5,50 | 28,93 | +426 | −32,90 | <0,001 |
+| Fill rate (%) | 55,69 | 94,87 | +70,4 | −16,64 | <0,001 |
+| Ventas perdidas (tab) | 346,8 | 39,7 | −88,6 | 15,20 | <0,001 |
 
 [FIGURA 4: barras de P1 y % agotado por escenario] [FIGURA 5: inventario en el tiempo, Actual vs Propuesta]
 
-La política (R,S) casi elimina los agotados y reduce 89 % las ventas perdidas, con un aumento moderado del inventario promedio (+7 tabletas). Los pedidos pasan de 5,5 a 28,8 por periodo; no generan costo adicional porque el pedido semanal a Coopidrogas no cobra por orden. El P1 de la propuesta (90,8 %) **no alcanza la meta de 95 %**: con L = 32 h y R = 112 h el nivel S = 60 tabletas deja un 9 % de semanas con agotado. Alcanzar la meta exige subir S o bajar L; es un análisis de sensibilidad pendiente (no se hizo para no extender las corridas sin necesidad).
+La política (R,S) casi elimina los agotados y reduce 89 % las ventas perdidas, con un aumento moderado del inventario promedio (+7 tabletas). Los pedidos pasan de 5,5 a 28,8 por periodo; no generan costo adicional porque el pedido semanal a Coopidrogas no cobra por orden. El P1 de la propuesta (91,0 %) **no alcanza la meta de 95 %**: con L = 32 h y R = 112 h el nivel S = 60 tabletas deja un 9 % de semanas con agotado. Alcanzar la meta exige subir S o bajar L; es un análisis de sensibilidad pendiente (no se hizo para no extender las corridas sin necesidad).
 
-**6.3 Otras familias.** Acetaminofén 500 mg e Hioscina 10 mg se reportan con los resultados del estudio previo (dinámica de sistemas, Stella): la propuesta redujo 78 % el inventario de Acetaminofén sin deteriorar el servicio y bajó los días agotados de Hioscina de 11,0 % a 1,9 %. **No se reconfiguraron en Simio** por el límite de 45 pasos y 30 objetos de la edición personal.
+**6.3 Sensibilidad a un aumento de la demanda (DEFINITIVO).** Se repitió el experimento con llegadas de clientes 25 % y 50 % más frecuentes (propiedad `factordemanda` = 1,25 y 1,5), 30 réplicas por escenario, sin cambiar la política ni sus parámetros.
+
+| Demanda | Indicador | Actual | Propuesta | p (Welch) |
+|---|---|---|---|---|
+| x1 | P1 (%) | 46,0 | 91,0 | <0,001 |
+| x1,25 | P1 (%) | 41,2 | 87,7 | <0,001 |
+| x1,5 | P1 (%) | 34,8 | 81,5 | <0,001 |
+| x1 | % días agotado | 42,8 | 2,7 | <0,001 |
+| x1,25 | % días agotado | 46,2 | 3,9 | <0,001 |
+| x1,5 | % días agotado | 50,9 | 6,2 | <0,001 |
+| x1 | Fill rate (%) | 55,7 | 94,9 | <0,001 |
+| x1,25 | Fill rate (%) | 51,6 | 93,6 | <0,001 |
+| x1,5 | Fill rate (%) | 47,2 | 91,3 | <0,001 |
+| x1 | Ventas perdidas (tab) | 346,8 | 39,7 | <0,001 |
+| x1,25 | Ventas perdidas (tab) | 466,8 | 60,7 | <0,001 |
+| x1,5 | Ventas perdidas (tab) | 613,5 | 100,2 | <0,001 |
+
+La política actual se deteriora rápidamente con más demanda (P1 baja 11 puntos con +50 %) y pierde 77 % más ventas; la propuesta se degrada menos (P1 baja 9 puntos) pero con S = 60 tabletas fija pierde cobertura. La conclusión de que (R,S) supera a la política actual se mantiene en los tres niveles; para sostener P1 con demanda creciente habría que recalcular S. Detalle: `data/resultados_simio/analisis_6esc/`.
+
+**6.4 Otras familias.** Acetaminofén 500 mg e Hioscina 10 mg se reportan con los resultados del estudio previo (dinámica de sistemas, Stella): la propuesta redujo 78 % el inventario de Acetaminofén sin deteriorar el servicio y bajó los días agotados de Hioscina de 11,0 % a 1,9 %. **No se reconfiguraron en Simio** por el límite de 45 pasos y 30 objetos de la edición personal.
 
 ## 7. Conclusiones
-1. El modelo de eventos discretos de Nifedipino reproduce la política actual: los cuatro indicadores de Aliaddo no difieren significativamente del modelo (p entre 0,087 y 0,967). La droguería, con su política actual, atiende solo cerca de la mitad de los ciclos semanales sin agotado (P1 ≈ 46 %) y un fill rate de 56 %.
+1. El modelo de eventos discretos de Nifedipino reproduce la política actual: los cuatro indicadores de Aliaddo no difieren significativamente del modelo (p entre 0,087 y 0,974). La droguería, con su política actual, atiende solo cerca de la mitad de los ciclos semanales sin agotado (P1 ≈ 46 %) y un fill rate de 56 %.
 2. La política (R,S) con R = 7 días mejora de forma significativa todos los indicadores: días agotados −94 %, ventas perdidas −89 %, P1 de 46 % a 91 %, a cambio de pedidos más frecuentes y +17 % de inventario.
-3. La propuesta no cumple la meta de P1 = 95 %; falta ajustar S (o reducir el tiempo de entrega) con un análisis de sensibilidad.
-4. Limitaciones: tiempos de recepción, registro y almacén en 0 h (sin estudio de tiempos); Workers sin lógica de traslado; una sola familia en Simio; probabilidad de detección calibrada con un único dato real; Fill rate y ventas perdidas sin referencia real.
+3. La propuesta no cumple la meta de P1 = 95 % (91,0 %); con demanda +25 % y +50 % cae a 87,7 % y 81,5 %, aunque sigue siendo muy superior a la política actual (41,2 % y 34,8 %). Falta ajustar S (o reducir el tiempo de entrega).
+4. Limitaciones: el registro en Aliaddo (15 min) viene de una encuesta y el traslado (20 s) es un supuesto del cursograma; recepción y atención en mostrador siguen en 0 h (sin estudio de tiempos); Workers sin lógica de traslado; una sola familia en Simio; probabilidad de detección calibrada con un único dato real; Fill rate y ventas perdidas sin referencia real.
 5. Trabajo futuro: estudio de tiempos en mostrador (colas en hora pico), uso de los Workers en el traslado, sensibilidad de S y replicar el modelo en las otras dos familias.
 
 ## Bibliografía (APA)

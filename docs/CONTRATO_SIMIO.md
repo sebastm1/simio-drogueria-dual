@@ -76,3 +76,11 @@ El proceso `revision` decide el pedido (Actual: inventario <= umbral y azar < pr
 
 ## Cambios
 Todo cambio a este archivo va en el mismo commit que el cambio en el modelo, con el rol al inicio del mensaje.
+
+## Cierre del modelo (versión definitiva de Nifedipino)
+- Propiedad nueva `factordemanda` (Real, defecto 1): divide la media de llegadas de `clientes` (`Random.Exponential(97.89/factordemanda)`). Se controla en el Experiment1.
+- `registro_aliaddo`: Processing Time = 15 minutos por lote (constante obtenida por encuesta, dato del usuario).
+- `almacen`: Processing Time = 20 segundos (supuesto: tiempo de ida del cursograma como referencia de traslado/almacenamiento; documentar como supuesto).
+- `recepcion` y `mostrador` (`tserv`) siguen en 0: sin dato de procedencia confirmado.
+- Experiment1 ahora tiene 6 escenarios (30 réplicas c/u): Actual, Propuesta (demanda x1), Actual_25, Propuesta_25 (x1,25), Actual_50, Propuesta_50 (x1,5). `prob_deteccion` = 0,29 en los Actual y 0,16 en los Propuesta (no se usa en Propuesta); `escenario` 0/1. El defecto de la propiedad `prob_deteccion` (0,27) NO se usa: manda la fila del Experiment.
+- Resultados: `data/resultados_simio/nifedipino_final_6esc.csv`; análisis en `analisis_final_v2/` (validación) y `analisis_6esc/` (sensibilidad de demanda).
