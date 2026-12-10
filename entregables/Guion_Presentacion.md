@@ -38,7 +38,7 @@ Configuración de resultados: commit del modelo + `data/resultados_simio/nifedip
 ## 5. El modelo en Simio: del pedido a la venta (Integrante B, 1.5 min)
 
 
-**Qué decir:** Mostrar la captura de la Facility (Codex). Recorrer: clientes → mostrador → salida (venta); y el flujo de reposición: revisión semanal → proveedor (32 h) → recepción → registro en Aliaddo (15 min, aquí sube el inventario) → almacén/mostrador. Dos Workers para el traslado (aún sin lógica). Límites de Simio SPE: 30 objetos y 45 pasos, por eso una familia.
+**Qué decir:** Mostrar la Figura 1 (Facility de nifedipino). Recorrer: clientes → mostrador → salida (venta); y el flujo de reposición: revisión semanal → proveedor (32 h) → recepción → registro en Aliaddo (15 min, aquí sube el inventario) → almacén/mostrador. Dos Workers para el traslado (aún sin lógica). Límites de Simio SPE: 30 objetos y 45 pasos, por eso una familia.
 
 ## 6. Dos políticas de reposición (Integrante A, 1.5 min)
 

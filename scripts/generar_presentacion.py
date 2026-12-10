@@ -90,15 +90,13 @@ slide("Datos y caracterización",
       "Integrante B", 1.5)
 
 s = slide("El modelo en Simio: del pedido a la venta", [],
-          "Mostrar la captura de la Facility (Codex). Recorrer: clientes → mostrador → salida (venta); y el flujo de reposición: revisión semanal → proveedor (32 h) → recepción → registro en Aliaddo (15 min, aquí sube el inventario) → almacén/mostrador. Dos Workers para el traslado (aún sin lógica). Límites de Simio SPE: 30 objetos y 45 pasos, por eso una familia.",
+          "Mostrar la Figura 1 (Facility de nifedipino). Recorrer: clientes → mostrador → salida (venta); y el flujo de reposición: revisión semanal → proveedor (32 h) → recepción → registro en Aliaddo (15 min, aquí sube el inventario) → almacén/mostrador. Dos Workers para el traslado (aún sin lógica). Límites de Simio SPE: 30 objetos y 45 pasos, por eso una familia.",
           "Integrante B", 1.5)
 texto(s, 0.6, 1.4, 5.2, 5, ["Flujo de clientes: clientes → mostrador → salida",
                            "Flujo de reposición: proceso `revision` (cada 112 h) → proveedor (32 h) → recepción → registro_aliaddo (15 min) → almacén / mostrador",
                            "Venta = mín(inventario, tamaño); lo demás es venta perdida"], 18)
-box = s.shapes.add_shape(1, Inches(6.2), Inches(1.4), Inches(6.5), Inches(5))
-box.fill.background()
-box.line.color.rgb = GRIS
-box.text_frame.text = "[FIGURA 1 – captura de la Facility de nifedipino (Codex)]"
+s.shapes.add_picture("frontend/capturas/Figura_1_Facility_Nifedipino.png", Inches(6.2), Inches(1.4), height=Inches(4.9))
+texto(s, 6.2, 6.35, 6.5, 0.5, "Figura 1. Facility del modelo nifedipino en Simio (vista 3D)", 12)
 
 slide("Dos políticas de reposición",
       ["Actual (escenario 0): si inventario ≤ umbral y el faltante se detecta (probabilidad 0,29 calibrada), pide un lote empírico",

@@ -71,7 +71,7 @@ En una etapa previa se modeló el problema con dinámica de sistemas en Stella. 
 
 *Bondad de ajuste.* La distribución de las llegadas y del tamaño de compra se contrastó en el estudio previo (chi-cuadrado, Kolmogorov-Smirnov e índice de dispersión; Poisson compuesto). **Pendiente:** repetir el ajuste de la distribución de tiempos entre llegadas sobre el kardex diario con Input Analysis de Simio, y la distribución del tiempo de atención (requiere estudio de tiempos).
 
-**5.3 Modelo en Simio.** Un modelo (`nifedipino`) con el flujo completo [FIGURA 1: Facility]:
+**5.3 Modelo en Simio.** Un modelo (`nifedipino`) con el flujo completo (Figura 1):
 - *Flujo de clientes:* `clientes` (Source) → `mostrador` (Server) → `salida` (Sink). Al salir, la venta es `min(inventario, tamaño)`; lo demás es venta perdida; el inventario baja.
 - *Flujo de reposición:* el proceso `revision`, disparado por un evento cada 112 h, decide el pedido. En el escenario Actual pide solo si `inventario ≤ umbral` y un número aleatorio es menor que la probabilidad de detección, con lote empírico; en el escenario Propuesta pide siempre la cantidad que lleva la posición de inventario a S. El pedido crea una entidad que recorre `proveedor` (32 h) → `recepcion` → `registro_aliaddo` → `almacen`/`mostrador` [FIGURA 2: proceso `revision`]. El inventario aumenta cuando el lote se registra en Aliaddo (After Processing de `registro_aliaddo`), porque solo desde ese momento la mercancía puede venderse.
 - *Personal:* dos Workers (`worker_bodega`, `worker_mostrador`) para el traslado almacén→mostrador y mostrador→cliente; **en esta versión están conectados pero sin lógica de traslado**.
