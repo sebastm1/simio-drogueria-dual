@@ -89,7 +89,7 @@ while i < len(lineas):
     if m:
         p = d.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p.add_run().add_picture(m.group(2), width=Cm(10))
+        p.add_run().add_picture(m.group(2), width=Cm(10 if "Figura_2" not in m.group(2) else 14))
         parrafo(m.group(1), WD_ALIGN_PARAGRAPH.CENTER, 8, after=8).runs[0].italic = True
         continue
     if l.startswith("## "):

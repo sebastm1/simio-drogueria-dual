@@ -3,7 +3,7 @@
 > Estado: **borrador v1 (backend)**. Formato: estructura oficial de la plantilla (título, autores y docente, programa, resumen ≤250 palabras, ≤5 palabras clave, introducción ≤400, planteamiento y justificación, objetivos, referente teórico, metodología, resultados, conclusiones, bibliografía APA ≥5). No pude leer la plantilla `.docx` oficial en este PC (la ruta indicada no existe en el disco); Codex maqueta.
 > Configuración congelada de los resultados: commit `fb25e3e` (modelo) + `data/resultados_simio/nifedipino_flujo_fisico.csv`, Experiment1, 30 réplicas por escenario, 4.768 h, `prob_deteccion` Actual = 0,29 (fila Actual del Experiment1). Análisis: `data/resultados_simio/analisis_final/`.
 > **Provisional vs definitivo**: DEFINITIVO = validación Simio vs Aliaddo de Nifedipino (4 indicadores), comparación Actual vs Propuesta y sensibilidad de demanda (+25 %/+50 %) con `nifedipino_final_6esc.csv`. PROVISIONAL = tiempos de recepción y mostrador (0 h, sin estudio de tiempos) y el supuesto de 20 s de traslado, Workers sin lógica de traslado, Hioscina y Acetaminofén (no reconfiguradas; ver tablas del artículo de dinámica de sistemas), Fill rate y ventas perdidas (sin valor real en Aliaddo).
-> Marcadores `[FIGURA n]` = lugares para capturas de Simio (Codex).
+> Figuras 2–5 generadas con `scripts/generar_figuras.py` a partir de salidas publicadas; la Figura 2 es un diagrama, no una captura.
 
 ---
 
@@ -74,9 +74,11 @@ En una etapa previa se modeló el problema con dinámica de sistemas en Stella. 
 **5.3 Modelo en Simio.** Un modelo (`nifedipino`) con el flujo completo (Figura 1):
 ![Figura 1. Facility del modelo nifedipino en Simio (vista 3D).](frontend/capturas/Figura_1_Facility_Nifedipino.png)
 - *Flujo de clientes:* `clientes` (Source) → `mostrador` (Server) → `salida` (Sink). Al salir, la venta es `min(inventario, tamaño)`; lo demás es venta perdida; el inventario baja.
-- *Flujo de reposición:* el proceso `revision`, disparado por un evento cada 112 h, decide el pedido. En el escenario Actual pide solo si `inventario ≤ umbral` y un número aleatorio es menor que la probabilidad de detección, con lote empírico; en el escenario Propuesta pide siempre la cantidad que lleva la posición de inventario a S. El pedido crea una entidad que recorre `proveedor` (32 h) → `recepcion` → `registro_aliaddo` → `almacen`/`mostrador` [FIGURA 2: proceso `revision`]. El inventario aumenta cuando el lote se registra en Aliaddo (After Processing de `registro_aliaddo`), porque solo desde ese momento la mercancía puede venderse.
+- *Flujo de reposición:* el proceso `revision`, disparado por un evento cada 112 h, decide el pedido. En el escenario Actual pide solo si `inventario ≤ umbral` y un número aleatorio es menor que la probabilidad de detección, con lote empírico; en el escenario Propuesta pide siempre la cantidad que lleva la posición de inventario a S. El pedido crea una entidad que recorre `proveedor` (32 h) → `recepcion` → `registro_aliaddo` → `almacen`/`mostrador` (Figura 2). El inventario aumenta cuando el lote se registra en Aliaddo (After Processing de `registro_aliaddo`), porque solo desde ese momento la mercancía puede venderse.
 - *Personal:* dos Workers (`worker_bodega`, `worker_mostrador`) para el traslado almacén→mostrador y mostrador→cliente; **en esta versión están conectados pero sin lógica de traslado**.
 - Límites de Simio SPE: ≤30 objetos y ≤45 pasos por modelo.
+
+![Figura 2. Diagrama del proceso `revision` (elaboración propia a partir del contrato del modelo; no es una captura de Simio).](docs/figuras/Figura_2_proceso_revision.png)
 
 **5.4 Validación y calibración.** Una réplica dura 4.768 h (298 días × 16 h). Se hicieron 30 réplicas por escenario. Para validar el escenario Actual se compara la media de cada indicador con el valor real de Aliaddo mediante prueba t de una muestra (H0: μ = real; α = 0,05). El único parámetro calibrado fue la probabilidad de detección del faltante (0,16 → 0,29), elegido para reproducir el porcentaje de días agotado y el inventario promedio; los demás indicadores (P1, pedidos) no se usaron para calibrar.
 
@@ -92,7 +94,9 @@ En una etapa previa se modeló el problema con dinámica de sistemas en Stella. 
 | Inventario promedio (tab) | 42 | 42,10 | 36,08–48,12 | 0,23 | 0,033 | 0,974 | No se rechaza H0 |
 | Pedidos | 6 | 5,50 | 4,92–6,08 | 8,33 | −1,769 | 0,087 | No se rechaza H0 |
 
-Los cuatro indicadores reales caen dentro del intervalo de confianza del modelo, por lo que no hay evidencia de diferencia entre el sistema simulado y el real. El modelo es válido para comparar políticas. Fill rate y ventas perdidas no se validan porque Aliaddo no los registra. [FIGURA 3: gráfico de inventario Actual]
+Los cuatro indicadores reales caen dentro del intervalo de confianza del modelo, por lo que no hay evidencia de diferencia entre el sistema simulado y el real. El modelo es válido para comparar políticas. Fill rate y ventas perdidas no se validan porque Aliaddo no los registra. El inventario promedio por réplica se muestra en la Figura 3; el modelo no exportó una serie temporal de inventario, por lo que se presenta la métrica `InventarioProm` de cada réplica.
+
+![Figura 3. Inventario promedio por réplica (tabletas), escenario Actual, 30 réplicas (`InventarioProm`, `nifedipino_final_6esc.csv`); la línea punteada es el valor real de Aliaddo (42) y la continua la media simulada (42,1).](docs/figuras/Figura_3_inventario_actual_replicas.png)
 
 **6.2 Comparación Actual vs Propuesta (DEFINITIVO).**
 
@@ -105,7 +109,9 @@ Los cuatro indicadores reales caen dentro del intervalo de confianza del modelo,
 | Fill rate (%) | 55,69 | 94,87 | +70,4 | −16,64 | <0,001 |
 | Ventas perdidas (tab) | 346,8 | 39,7 | −88,6 | 15,20 | <0,001 |
 
-[FIGURA 4: barras de P1 y % agotado por escenario] [FIGURA 5: inventario en el tiempo, Actual vs Propuesta]
+![Figura 4. P1 y porcentaje de días agotado, Actual vs Propuesta (media de 30 réplicas; datos: `analisis_final_v2/comparacion.csv`).](docs/figuras/Figura_4_P1_y_agotado.png)
+
+![Figura 5. Inventario promedio, Actual (42,1) vs Propuesta (49,4), media ± desviación estándar de 30 réplicas (`InventarioProm`).](docs/figuras/Figura_5_inventario_promedio.png)
 
 La política (R,S) casi elimina los agotados y reduce 89 % las ventas perdidas, con un aumento moderado del inventario promedio (+7 tabletas). Los pedidos pasan de 5,5 a 28,8 por periodo; no generan costo adicional porque el pedido semanal a Coopidrogas no cobra por orden. El P1 de la propuesta (91,0 %) **no alcanza la meta de 95 %**: con L = 32 h y R = 112 h el nivel S = 60 tabletas deja un 9 % de semanas con agotado. Alcanzar la meta exige subir S o bajar L; es un análisis de sensibilidad pendiente (no se hizo para no extender las corridas sin necesidad).
 
