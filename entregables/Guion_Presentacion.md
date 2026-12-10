@@ -28,12 +28,12 @@ Configuración de resultados: commit del modelo + `data/resultados_simio/nifedip
 ## 4. Datos y caracterización (Integrante B, 1.5 min)
 
 - Aliaddo: kardex, inventario y ventas, agrupados por familia (principio activo + concentración + forma)
-- Llegadas de clientes: exponencial, media 97,89 h entre clientes (horas de atención, 16 h/día)
+- Llegadas de clientes: exponencial, media 97,89 h (22 intervalos; K-S p = 0,543, χ² p = 0,042: evidencia mixta)
 - Tamaño de compra y lote de pedido: distribuciones empíricas del kardex (lotes 30–180 tabletas)
 - Revisión R = 112 h (7 días); entrega proveedor L = 32 h (2 días)
 - Registro en Aliaddo: 15 min/lote (encuesta); traslado 20 s (supuesto del cursograma)
 
-**Qué decir:** Mostrar que no se inventó nada: cada parámetro sale de Aliaddo, de la entrevista o de la encuesta. Aclarar los dos que son supuestos: traslado de 20 s (cursograma) y recepción/mostrador en 0 por falta de estudio de tiempos. Bondad de ajuste: ver sección 5.2 del artículo.
+**Qué decir:** Mostrar que no se inventó nada: cada parámetro sale de Aliaddo, de la entrevista o de la encuesta. Aclarar los dos que son supuestos: traslado de 20 s (cursograma) y recepción/mostrador en 0 por falta de estudio de tiempos. Bondad de ajuste (SciPy 1.17.1, MLE, n = 22): K-S paramétrico con 9.999 réplicas, D = 0,139, p = 0,5428, no rechaza; chi-cuadrado con 4 clases equiprobables (6, 2, 10, 4; 2 gl), χ² = 6,364, p = 0,0415, rechaza al 5 %. Decir con franqueza que la evidencia es mixta y la muestra pequeña; se conserva la exponencial. Falta el extracto original de Aliaddo y el tiempo exacto de recepción; hay 20 lecturas de atención verificadas, aún no incorporadas al modelo.
 
 ## 5. El modelo en Simio: del pedido a la venta (Integrante B, 1.5 min)
 
@@ -75,7 +75,7 @@ Configuración de resultados: commit del modelo + `data/resultados_simio/nifedip
 
 ## 11. Limitaciones y trabajo futuro (Integrante B, 1 min)
 
-- Tiempos de recepción y de mostrador en 0 (sin estudio de tiempos); traslado 20 s es un supuesto del cursograma
+- Ajuste de llegadas con evidencia mixta (n = 22); recepción y mostrador en 0 h (falta tiempo exacto de recepción; 20 lecturas de atención sin incorporar); traslado 20 s es un supuesto
 - Workers conectados pero sin lógica de traslado; una sola familia en Simio (límite de 45 pasos / 30 objetos)
 - Probabilidad de detección calibrada con un solo dato real; Fill rate y ventas perdidas sin valor real
 - Futuro: estudio de tiempos y colas en hora pico, sensibilidad de S, Acetaminofén e Hioscina en Simio
@@ -89,7 +89,7 @@ Configuración de resultados: commit del modelo + `data/resultados_simio/nifedip
 - Chen, C.-N. et al. (2022). Applying simulation optimization to minimize drug inventory costs. Healthcare, 10(3), 556.
 - Srizongkhram, S. et al. (2021). Optimal medical inventory policies for medical storage. Science & Technology Asia, 26(1).
 - Antić, S. et al. (2022). Dynamic discrete inventory control model… Applied Sciences, 12(3), 1536.
-- Lista completa en el artículo.
+- Lista completa en el artículo. Elaboración propia con asistencia de ChatGPT (OpenAI) y Claude (Anthropic).
 
 **Qué decir:** Cierre y preguntas. Ambos integrantes deben poder explicar todo: ver Guion_Presentacion.md (preguntas frecuentes).
 

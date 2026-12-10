@@ -41,7 +41,7 @@ Unidad de tiempo: **horas de atención** (16 h/día, 7:00–23:00). R = 112 h (7
 | Familia | Tiempo entre llegadas de clientes | Prueba |
 |---|---|---|
 | Acetaminofén 500 mg | `Random.Gamma(0.811, 12.571)` h | K-S y χ²: no se rechaza |
-| Nifedipino 30 mg 24 h | `Random.Exponential(97.89)` h | K-S y χ²: no se rechaza |
+| Nifedipino 30 mg 24 h | `Random.Exponential(97.89)` h | K-S paramétrico p = 0,5428 (no rechaza); χ² p = 0,04151 (rechaza al 5 %): evidencia mixta, n = 22 |
 | Hioscina 10 mg | `Random.Exponential(87.37)` h | K-S y χ²: no se rechaza |
 Tamaño de compra: `Random.Discrete` por familia (hoja *Tamaño compra*). Tiempo de servicio: **pendiente** (estudio de tiempos).
 

@@ -56,7 +56,7 @@ En una etapa previa se modeló el problema con dinámica de sistemas en Stella. 
 
 | Parámetro | Valor | Fuente |
 |---|---|---|
-| Llegada de clientes | Exponencial, media 97,89 h entre clientes (unidades: horas de atención, 16 h/día) | Aliaddo (ajuste de la demanda; prueba de índice de dispersión del artículo previo) |
+| Llegada de clientes | Exponencial, media 97,89 h entre clientes (unidades: horas de atención, 16 h/día) | Ajuste exponencial con 22 intervalos (K-S p = 0,5428; χ² p = 0,04151: evidencia mixta, ver Bondad de ajuste) |
 | Tamaño de compra | Discreta empírica (distribución de ventas por cliente) | Aliaddo |
 | Lote de pedido, escenario Actual | Discreta empírica: 30, 60, 150 y 180 tabletas (probabilidades acumuladas 0,1667; 0,3333; 0,5; 0,6667; 0,8333; 1, con lotes 30/60/30/60/150/180) | Kardex |
 | Periodo de revisión R | 112 h (7 días × 16 h) | Práctica de la droguería |
@@ -69,7 +69,7 @@ En una etapa previa se modeló el problema con dinámica de sistemas en Stella. 
 | Traslado/almacenamiento (`almacen`) | 20 s (**supuesto**: tiempo de ida del cursograma) | Cursograma analítico; confirmar |
 | Recepción/verificación y atención en mostrador | 0 h (**provisional**) | Pendiente de estudio de tiempos |
 
-*Bondad de ajuste.* La distribución de las llegadas y del tamaño de compra se contrastó en el estudio previo (chi-cuadrado, Kolmogorov-Smirnov e índice de dispersión; Poisson compuesto). **Pendiente:** repetir el ajuste de la distribución de tiempos entre llegadas sobre el kardex diario con Input Analysis de Simio, y la distribución del tiempo de atención (requiere estudio de tiempos).
+*Bondad de ajuste.* Los 22 intervalos entre llegadas de Nifedipino (hoja `IAT Nifedipino`, B4:B25 de `Bondad_ajuste_Simio.xlsx`, en horas) se ajustaron con Python (SciPy 1.17.1) a una exponencial por máxima verosimilitud con localización 0; la media estimada es 97,89254 h. La prueba de Kolmogorov-Smirnov paramétrica (9.999 réplicas con reajuste en cada una, semilla 20261209) dio D = 0,13939 y p = 0,5428: no se rechaza el ajuste. La prueba chi-cuadrado asintótica con cuatro clases equiprobables (frecuencias observadas 6, 2, 10 y 4; 2 grados de libertad) dio χ² = 6,36364 y p = 0,04151: se rechaza al nivel de 5 %. La evidencia es por tanto mixta y la muestra es pequeña (n = 22; cuatro clases dejan frecuencias esperadas de 5,5), por lo que ninguna de las dos pruebas es concluyente. Se conserva la exponencial como modelo de trabajo, con esta limitación declarada. Las réplicas las ejecutó Simio. **Pendiente:** el extracto original de Aliaddo para repetir el ajuste sobre el kardex completo y el tiempo exacto de recepción/verificación de pedidos. Del tiempo de atención en mostrador se verificaron en Excel 20 lecturas (`ORIGINAL!C15:V15` de `Proyeto_final..xlsx`, sin cálculos); aún no se ajusta una distribución ni se incorpora al modelo, que mantiene 0 h (provisional). El registro en Aliaddo conserva la constante de 15 min de la encuesta.
 
 **5.3 Modelo en Simio.** Un modelo (`nifedipino`) con el flujo completo (Figura 1):
 ![Figura 1. Facility del modelo nifedipino en Simio (vista 3D).](frontend/capturas/Figura_1_Facility_Nifedipino.png)
@@ -140,10 +140,12 @@ La política actual se deteriora rápidamente con más demanda (P1 baja 11 punto
 1. El modelo de eventos discretos de Nifedipino reproduce la política actual: los cuatro indicadores de Aliaddo no difieren significativamente del modelo (p entre 0,087 y 0,974). La droguería, con su política actual, atiende solo cerca de la mitad de los ciclos semanales sin agotado (P1 ≈ 46 %) y un fill rate de 56 %.
 2. La política (R,S) con R = 7 días mejora de forma significativa todos los indicadores: días agotados −94 %, ventas perdidas −89 %, P1 de 46 % a 91 %, a cambio de pedidos más frecuentes y +17 % de inventario.
 3. La propuesta no cumple la meta de P1 = 95 % (91,0 %); con demanda +25 % y +50 % cae a 87,7 % y 81,5 %, aunque sigue siendo muy superior a la política actual (41,2 % y 34,8 %). Falta ajustar S (o reducir el tiempo de entrega).
-4. Limitaciones: el registro en Aliaddo (15 min) viene de una encuesta y el traslado (20 s) es un supuesto del cursograma; recepción y atención en mostrador siguen en 0 h (sin estudio de tiempos); Workers sin lógica de traslado; una sola familia en Simio; probabilidad de detección calibrada con un único dato real; Fill rate y ventas perdidas sin referencia real.
+4. Limitaciones: el registro en Aliaddo (15 min) viene de una encuesta y el traslado (20 s) es un supuesto del cursograma; recepción y atención en mostrador siguen en 0 h (aún sin tiempo exacto de recepción ni ajuste de las 20 lecturas de atención); Workers sin lógica de traslado; una sola familia en Simio; probabilidad de detección calibrada con un único dato real; Fill rate y ventas perdidas sin referencia real.
 5. Trabajo futuro: estudio de tiempos en mostrador (colas en hora pico), uso de los Workers en el traslado, sensibilidad de S y replicar el modelo en las otras dos familias.
 
 ## Bibliografía (APA)
+
+Elaboración propia con asistencia de ChatGPT (OpenAI) y Claude (Anthropic).
 Agudelo Serna, D. A., y López Rivera, J. A. (2018). Dinámica de sistemas en la gestión de inventarios. *Ingenierías USBMed, 9*(1), 75–85. https://doi.org/10.21500/20275846.3305
 
 Antić, S., Djordjevic Milutinović, L., y Lisec, A. (2022). Dynamic discrete inventory control model with deterministic and stochastic demand in pharmaceutical distribution. *Applied Sciences, 12*(3), 1536. https://doi.org/10.3390/app12031536
