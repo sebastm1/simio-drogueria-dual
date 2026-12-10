@@ -14,6 +14,11 @@ md = open("docs/ARTICULO_BORRADOR.md", encoding="utf-8").read()
 md = md.split("\n---\n## Para Codex")[0]
 lineas = md.split("\n")
 
+CORREOS = {
+    "Jhon Jairo Pantoja Álvarez": "pantoja.jhon@correounivalle.edu.co",
+    "Jhon Sebastián Valencia Urbano": "jhon.sebastian.valencia@correounivalle.edu.co",
+    "Frank Gonzalo Vallejo Narváez": "frank.vallejo@correounivalle.edu.co",
+}
 d = docx.Document(plantilla)
 body = d.element.body
 for el in list(body):
@@ -81,7 +86,7 @@ while i < len(lineas):
     if l.startswith("**Autores:**"):
         aut, doc_ = l.replace("**Autores:**", "").split("**Docente acompañante:**")
         for a in re.split(r",\s(?=Jhon|Frank)", aut.strip().rstrip(".")):
-            parrafo("Estudiante: " + a.strip() + ", correo institucional: [PENDIENTE]", WD_ALIGN_PARAGRAPH.CENTER, 10, after=0)
+            parrafo("Estudiante: " + a.strip() + ", " + CORREOS.get(a.split(" (")[0].strip(), "correo institucional: [PENDIENTE]"), WD_ALIGN_PARAGRAPH.CENTER, 10, after=0)
         parrafo("Docente acompañante: " + doc_.strip().split(".")[0] + ", correo institucional: [PENDIENTE]", WD_ALIGN_PARAGRAPH.CENTER, 10, after=0)
         parrafo("Ingeniería Industrial, Seccional Palmira", WD_ALIGN_PARAGRAPH.CENTER, 10, after=10)
         continue
